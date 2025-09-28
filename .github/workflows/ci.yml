@@ -26,14 +26,14 @@ jobs:
         run: |
           python -c "import main"
       - name: Build Docker image
-        run: docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/price-app:${{ github.sha }} .
+        run: docker build -t price-app:${{ github.sha }} .
       - name: Log in to DockerHub
         uses: docker/login-action@v3
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
       - name: Push Docker image
-        run: docker push ${{ secrets.DOCKERHUB_USERNAME }}/price-app:${{ github.sha }}
+        run: docker push price-app:${{ github.sha }}
 
   helm:
     needs: build
@@ -51,5 +51,5 @@ jobs:
       - name: Deploy with Helm
         run: |
           helm upgrade --install price-app ./chart \
-            --set image.repository=${{ secrets.DOCKERHUB_USERNAME }}/price-app \
+            --set image.repository=price-app \
             --set image.tag=${{ github.sha }}
