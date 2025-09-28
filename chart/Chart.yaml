@@ -1,0 +1,4 @@
+apiVersion: v2
+name: price-app
+version: 0.1.0
+description: A Helm chart for the price-app FastAPI service

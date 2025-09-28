@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "price-app.fullname" . }}
+  labels:
+    app: {{ include "price-app.name" . }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: {{ include "price-app.name" . }}
+  template:
+    metadata:
+      labels:
+        app: {{ include "price-app.name" . }}
+    spec:
+      containers:
+        - name: price-app
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - containerPort: 8000
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+          readinessProbe:
+            httpGet:
+              path: /price?product_id=1
+              port: 8000
+            initialDelaySeconds: 2
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /price?product_id=1
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
