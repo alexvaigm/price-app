@@ -12,6 +12,7 @@ db = {
     5: 5.50
 }
 
+
 @app.get("/price", response_class=PlainTextResponse)
 def get_price(product_id: int = Query(..., description="Product ID")):
     price = db.get(product_id)
